@@ -35,7 +35,7 @@
 // Eve protocol research builds on fakegato-history:
 // https://github.com/simont77/fakegato-history
 //
-// Code version 2026.10.18
+// Code version 2026.12.02
 // Mark Hulskamp
 
 // Node.js dependencies.
@@ -3326,7 +3326,7 @@ function eveWaterMillilitres(water) {
 }
 
 function encodeBinaryEveStatus(value, invert) {
-  let status;
+  let status = undefined;
   if (value === true || value === 1) {
     status = 1;
   }

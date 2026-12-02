@@ -2356,7 +2356,7 @@ test('overlapping GET reads merge into the latest state and failures cannot rest
   for (let mode of ['together', 'reversed', 'rejected', 'invalid', 'ignored', 'samefield', 'set']) {
     let { history, hap } = createHistory();
     let service = new hap.Service.Thermostat('Thermo', 1);
-    let pending;
+    let pending = undefined;
     await history.linkToEveHome(service, { messages(type) {
       return type === HomeKitHistory.SET || pending === undefined
         ? {}
