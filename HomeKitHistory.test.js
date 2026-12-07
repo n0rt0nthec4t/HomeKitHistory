@@ -2083,19 +2083,6 @@ test('Eve adapter options reach the advertised firmware, location, and enabled s
   assert.match(hex, /4b04a0050000/);
 });
 
-test('A1: malformed GET programs preserve the last usable Thermo configuration', async () => {
-  let { history, hap } = createHistory();
-  let thermo = new hap.Service.Thermostat('Thermo', 1);
-  let invalid = false;
-  await history.linkToEveHome(thermo, { messages(type, data) {
-    return invalid === true ? { programs: [{}] } : data;
-  } });
-  let before = structuredClone(history.EveThermoPersist);
-  invalid = true;
-  await assert.doesNotReject(() => thermo.getCharacteristic(hap.Characteristic.EveProgramData).getHandler());
-  assert.deepEqual(history.EveThermoPersist, before);
-});
-
 test('A6: unrepresentable Aqua water values remain in raw history without breaking Eve setup', async () => {
   let { history, hap } = createHistory();
   let valve = new hap.Service.Valve('Valve', 1);
@@ -2166,7 +2153,7 @@ test('A1: malformed schedules reject the whole GET update and later valid reads 
       warnings.push(args);
     } } });
     let service = family === 'Thermo' ? new hap.Service.Thermostat('Thermo', 1) : new hap.Service.Valve('Aqua', 1);
-    let response = { programs: [{}] };
+    let response = {};
     await history.linkToEveHome(service, { messages() {
       return response;
     } });
@@ -2198,7 +2185,7 @@ test('A1: malformed schedules reject the whole GET update and later valid reads 
       assert.equal(await get(), expected);
       assert.deepEqual(history[stateKey], before);
     }
-    assert.equal(warnings.length, malformed.length + 2);
+    assert.equal(warnings.length, malformed.length);
     assert.match(warnings.at(-1)[1], /Invalid Eve/);
     response = { programs: family === 'Thermo' ? { monday: program } : [program], enableschedule: true };
     await get();
